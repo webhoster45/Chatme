@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+      <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+   <div class="box">
+    <center>    <h2 id="">Register page </h2></center>
+
+    <form id="loginform">
+        <center>        <a href="/auth/google" id="authgoogle"><h4> <strong>G</strong> Sign in with google</h4></a>
+      </center>
+
+    <label for="name">
+        Name:
+    </label>
+    <input type="text" name="name" id="name" required><br><br>
+    <label for="password">
+Password:
+    </label>
+    <input type="password" name="password" id="password" required><br><br>
+     <button type="submit" id="loginpagesubmit">Submit</button>
+     
+</div>
+ 
+    </form>
+
+   <script>
+
+const form=document.getElementById('loginform');
+
+form.addEventListener('submit',async (e)=>{
+    e.preventDefault();
+    const name=document.getElementById('name').value;
+    const password=document.getElementById('password').value;
+    const id=Date.now();
+    try{
+        const response=await fetch("http://localhost:3500/register",{  method:"POST",
+        headers:{
+            'Content-type':'application/json'
+        },
+        body: JSON.stringify({name,password})});
+        if(!response.ok){
+            throw new Error("Could not sign in ")
+        }
+        const data=await response.json();
+            console.log("Token recieved",data.token);
+            sessionStorage.setItem("authToken",data.token);
+            alert("Login successful")
+        window.location.href=data.location;
+        
+
+    }catch(err){
+        console.error(err)
+    }
+})
+
+
+    // const name=document.getElementById('name').value;
+    // const password=document.getElementById('password').value
+    // const url=""
+    // async function fetchdata() {
+    //   try {
+    //     const response= await fetch("")
+    //     if(!response.ok){
+    //         throw new Error("could not fetch resources")
+    //     }
+    //   } catch (error) {
+    //     console.error(error)
+    //   }
+    // }
+
+    // fetch("http://localhost:3500/hello")
+    // .then(response=>response.json())
+    // .then(data=>{console.log(data)})
+    // .catch(err=>console.error(err))
+   </script>
+</body>
+</html>
